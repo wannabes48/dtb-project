@@ -1711,6 +1711,97 @@ textarea:focus {
   background: var(--primary-hover);
 }
 
+/* ---------- Persistent Alert Modal ---------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  padding: 16px;
+  display: grid;
+  place-items: center;
+  background: rgba(41, 41, 41, .58);
+  z-index: 80;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-card {
+  width: min(100%, 440px);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--primary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 24px;
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.modal-ico {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.modal-ico .icon {
+  width: 24px;
+  height: 24px;
+}
+
+.modal-ico.err {
+  background: #fdecef;
+  color: var(--primary-hover);
+}
+
+.modal-title {
+  font-size: clamp(1.2rem, 3vw, 1.38rem);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.modal-msg {
+  margin: 0;
+  color: var(--text);
+  font-size: .96rem;
+  line-height: 1.6;
+}
+
+.modal-meta {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: .88rem;
+  color: var(--text-soft);
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+.modal-meta[hidden] {
+  display: none;
+}
+
+.modal-actions {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+}
+
 .tiny {
   font-size: .8rem;
 }
@@ -2004,6 +2095,10 @@ textarea:focus {
     bottom: 14px;
     width: 44px;
     height: 44px;
+  }
+
+  .modal-card {
+    padding: 20px;
   }
 }
 

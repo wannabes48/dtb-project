@@ -222,6 +222,59 @@
       toastTimer = setTimeout(function () { toast.hidden = true; }, 3400);
     }
 
+    var alertModal = document.getElementById("alert-modal");
+    var alertModalTitle = document.getElementById("alert-modal-title");
+    var alertModalMsg = document.getElementById("alert-modal-msg");
+    var alertModalMeta = document.getElementById("alert-modal-meta");
+    var alertModalOk = document.getElementById("alert-modal-ok");
+    var alertModalClose = document.getElementById("alert-modal-close");
+    var lastFocusedEl = null;
+
+    function closeAlertModal() {
+      if (!alertModal || alertModal.hidden) return;
+      alertModal.hidden = true;
+      document.body.classList.remove("nav-locked");
+      if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+        lastFocusedEl.focus();
+      }
+      lastFocusedEl = null;
+    }
+
+    function showAlertModal(title, msg, metaText) {
+      if (!alertModal) {
+        showToast(msg, "error");
+        return;
+      }
+      lastFocusedEl = document.activeElement;
+      if (alertModalTitle) alertModalTitle.textContent = title;
+      if (alertModalMsg) alertModalMsg.textContent = msg;
+      if (alertModalMeta) {
+        if (metaText) {
+          alertModalMeta.textContent = metaText;
+          alertModalMeta.hidden = false;
+        } else {
+          alertModalMeta.textContent = "";
+          alertModalMeta.hidden = true;
+        }
+      }
+      alertModal.hidden = false;
+      document.body.classList.add("nav-locked");
+      if (alertModalOk) alertModalOk.focus();
+    }
+
+    if (alertModal) {
+      if (alertModalOk) alertModalOk.addEventListener("click", closeAlertModal);
+      if (alertModalClose) alertModalClose.addEventListener("click", closeAlertModal);
+      alertModal.addEventListener("click", function (e) {
+        if (e.target === alertModal) closeAlertModal();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !alertModal.hidden) {
+          closeAlertModal();
+        }
+      });
+    }
+
     var tabs = document.querySelectorAll(".tab");
     var submitBtn = document.getElementById("transfer-submit");
     var mode = "send";
@@ -249,7 +302,7 @@
         e.preventDefault();
 
         var data = new FormData(transferForm);
-        var recipient = (data.get("recipient") || "recipient").toString();
+        var recipient = (data.get("recipient") || "recipient").toString().trim();
         var amount = parseFloat(data.get("amount")) || 0;
 
         var amountStr = "$" + amount.toLocaleString("en-US", {
@@ -257,15 +310,19 @@
           maximumFractionDigits: 2
         });
 
+        var metaSummary = "Recipient: " + recipient + " · Amount: " + amountStr;
+
         if (mode === "send") {
-          showToast(
+          showAlertModal(
+            "Transfer Declined",
             "Transfer declined! Your transaction could not be processed due to a pending tax verification issue. Please contact support.",
-            "error"
+            metaSummary
           );
         } else {
-          showToast(
+          showAlertModal(
+            "Withdrawal Failed",
             "Withdrawal failed! Your withdrawal request could not be completed due to a tax verification error. Please contact support.",
-            "error"
+            metaSummary
           );
         }
 
