@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> Banking That Moves With You</title>
+  <meta name="description" content="DemoBank — a fictional premium financial-services website built for UI/UX demonstration." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- ===== Custom icon sprite (hand-built SVGs, no icon library) ===== -->
+  <svg width="0" height="0" class="svg-sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-logo" viewBox="0 0 24 24"><path d="M3 20V9l9-6 9 6v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 20v-6h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.2-3.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-top" viewBox="0 0 24 24"><path d="M12 19V7M6 13l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <!-- service icons -->
+      <symbol id="i-personal" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 20c0-3.6 3-6 7-6s7 2.4 7 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-business" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12h18" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+      <symbol id="i-digital" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 18.5h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-loans" viewBox="0 0 24 24"><circle cx="9" cy="9" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15 6.2a5 5 0 0 1 0 11.6M9 7.5v3l2 1.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-savings" viewBox="0 0 24 24"><path d="M4 17V8l5 3h4a6 6 0 0 1 6 6v0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 17h4m8 0h3M9 7V5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="12" r="1" fill="currentColor"/></symbol>
+      <symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18M6 14h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <!-- digital feature icons -->
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 13h6l-1 8 8-10h-6l1-8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 19a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <!-- social -->
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10v7M8 7v0M12 17v-4a2 2 0 0 1 4 0v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="8" cy="7" r="0.6" fill="currentColor"/></symbol>
+      <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M14 8h2V5h-2a3 3 0 0 0-3 3v2H9v3h2v6h3v-6h2l1-3h-3V8a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+      <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="7" r="0.7" fill="currentColor"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- ===== Header ===== -->
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="DemoBank home">
+        <span class="brand-mark">
+          <img src="images.png" alt="Brand Logo" class="main-logo" />
+        </span>
+
+        
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li class="has-menu">
+            <button class="nav-link" aria-expanded="false">Personal <svg class="icon chevron"><use href="#i-chevron"/></svg></button>
+            <div class="dropdown"><div class="dropdown-grid">
+              <a href="login.html">Current Accounts</a><a href="login.html">Savings</a>
+              <a href="login.html">Cards &amp; Payments</a><a href="login.html">Loans</a>
+            </div></div>
+          </li>
+          <li class="has-menu">
+            <button class="nav-link" aria-expanded="false">Business <svg class="icon chevron"><use href="#i-chevron"/></svg></button>
+            <div class="dropdown"><div class="dropdown-grid">
+              <a href="login.html">Business Accounts</a><a href="login.html">Trade Finance</a>
+              <a href="login.html">Merchant Services</a><a href="login.html">Payroll</a>
+            </div></div>
+          </li>
+          <li class="has-menu">
+            <button class="nav-link" aria-expanded="false">Global <svg class="icon chevron"><use href="#i-chevron"/></svg></button>
+            <div class="dropdown"><div class="dropdown-grid">
+              <a href="login.html">Multi-currency Accounts</a><a href="login.html">International Transfers</a>
+              <a href="login.html">FX &amp; Rates</a><a href="login.html">Correspondent Banking</a>
+            </div></div>
+          </li>
+          <li><a class="nav-link" href="#news">Insights</a></li>
+          <li><a class="nav-link" href="#support">Support</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn search-btn" type="button" aria-label="Search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></button>
+        <a class="btn btn-primary header-login-btn" href="login.html"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><span class="label-full">Internet Banking</span><span class="label-short">Login</span></a>
+        <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile nav panel -->
+  <div class="mobile-nav" id="mobile-nav" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <div class="mobile-nav-head">
+      <a class="brand sm" href="index.html" aria-label="DemoBank home">
+        <img src="images.png" alt="Brand Logo" class="main-logo" />
+      </a>
+      <button class="icon-btn menu-close" type="button" aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <nav aria-label="Mobile">
+      <div class="mobile-acc">
+        <button class="mobile-acc-btn" type="button" aria-expanded="false">
+          <span>Personal</span>
+          <svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+        <div class="mobile-acc-panel">
+          <a href="login.html">Current Accounts</a>
+          <a href="login.html">Savings</a>
+          <a href="login.html">Cards &amp; Payments</a>
+          <a href="login.html">Loans</a>
+        </div>
+      </div>
+      <div class="mobile-acc">
+        <button class="mobile-acc-btn" type="button" aria-expanded="false">
+          <span>Business</span>
+          <svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+        <div class="mobile-acc-panel">
+          <a href="login.html">Business Accounts</a>
+          <a href="login.html">Trade Finance</a>
+          <a href="login.html">Merchant Services</a>
+          <a href="login.html">Payroll</a>
+        </div>
+      </div>
+      <div class="mobile-acc">
+        <button class="mobile-acc-btn" type="button" aria-expanded="false">
+          <span>Global</span>
+          <svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+        <div class="mobile-acc-panel">
+          <a href="login.html">Multi-currency Accounts</a>
+          <a href="login.html">International Transfers</a>
+          <a href="login.html">FX &amp; Rates</a>
+          <a href="login.html">Correspondent Banking</a>
+        </div>
+      </div>
+      <a class="mobile-nav-link" href="#news">Insights</a>
+      <a class="mobile-nav-link" href="#support">Support</a>
+      <a class="btn btn-primary btn-block" href="login.html"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg> Internet Banking</a>
+    </nav>
+  </div>
+
+  <main>
+    <!-- ===== Hero ===== -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">International Banking</p>
+          <h1>Bank With Us. Bank On Us.</h1>
+          <p class="lead">Discover smarter financial solutions designed to support your ambitions, simplify everyday transactions, and help you achieve more — across 40+ currencies and 190 countries.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg" href="#services">Explore Our Solutions <svg class="icon"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-secondary btn-lg" href="login.html">Get Started</a>
+          </div>
+        </div>
+        <div class="hero-media reveal">
+          <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=900&q=70"
+               alt="Two colleagues reviewing finances on a laptop" loading="eager" />
+          <div class="hero-badge">
+            <span class="brand-mark sm"><svg class="icon"><use href="#i-shield"/></svg></span>
+            <div><strong>Secure by design</strong><small>Illustrative — demo only</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Services ===== -->
+    <section class="section" id="services">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">What we offer</p>
+          <h2>Financial solutions for every ambition</h2>
+          <p class="section-sub">A complete suite of services, presented as a premium banking experience.</p>
+        </div>
+        <div class="card-grid">
+          <article class="service-card reveal"><span class="service-icon"><svg class="icon"><use href="#i-personal"/></svg></span>
+            <h3>Personal Banking</h3><p>Everyday accounts, cards and tools built around how you actually spend and save.</p>
+            <a class="link" href="login.html">Learn More <svg class="icon"><use href="#i-arrow"/></svg></a></article>
+          <article class="service-card reveal"><span class="service-icon"><svg class="icon"><use href="#i-business"/></svg></span>
+            <h3>Business Banking</h3><p>Accounts, payments and financing to help businesses operate and grow with confidence.</p>
+            <a class="link" href="login.html">Learn More <svg class="icon"><use href="#i-arrow"/></svg></a></article>
+          <article class="service-card reveal"><span class="service-icon"><svg class="icon"><use href="#i-digital"/></svg></span>
+            <h3>Digital Banking</h3><p>Manage money anywhere with a fast, secure and intuitive digital experience.</p>
+            <a class="link" href="login.html">Learn More <svg class="icon"><use href="#i-arrow"/></svg></a></article>
+          <article class="service-card reveal"><span class="service-icon"><svg class="icon"><use href="#i-loans"/></svg></span>
+            <h3>Loans &amp; Financing</h3><p>Flexible lending designed to match your goals, with transparent terms.</p>
+            <a class="link" href="login.html">Learn More <svg class="icon"><use href="#i-arrow"/></svg></a></article>
+          <article class="service-card reveal"><span class="service-icon"><svg class="icon"><use href="#i-savings"/></svg></span>
+            <h3>Savings &amp; Investments</h3><p>Grow your wealth over time with a range of saving and investment options.</p>
+            <a class="link" href="login.html">Learn More <svg class="icon"><use href="#i-arrow"/></svg></a></article>
+          <article class="service-card reveal"><span class="service-icon"><svg class="icon"><use href="#i-cards"/></svg></span>
+            <h3>Cards &amp; Payments</h3><p>Global cards and seamless payments at home and across borders.</p>
+            <a class="link" href="login.html">Learn More <svg class="icon"><use href="#i-arrow"/></svg></a></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Promotional 1: text left, image right ===== -->
+    <section class="section promo">
+      <div class="wrap promo-grid">
+        <div class="promo-copy reveal">
+          <p class="eyebrow">Multi-currency</p>
+          <h2>One account. Forty currencies.</h2>
+          <p>Hold, convert and send money across major currencies with transparent rates and clear status tracking — all from a single, elegant dashboard.</p>
+          <a class="btn btn-primary" href="login.html">Open the dashboard <svg class="icon"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="promo-media reveal">
+          <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=900&q=70" alt="Currency and global finance" loading="lazy" decoding="async" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Promotional 2: image left, text right, alt bg ===== -->
+    <section class="section alt promo">
+      <div class="wrap promo-grid reverse">
+        <div class="promo-media reveal">
+          <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=70" alt="Reviewing financial statements" loading="lazy" decoding="async" />
+        </div>
+        <div class="promo-copy reveal">
+          <p class="eyebrow">Transparency</p>
+          <h2>Clear fees. No surprises.</h2>
+          <p>Every transfer shows its cost and status up front.</p>
+          <a class="btn btn-secondary" href="#services">See all solutions</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Digital services ===== -->
+    <section class="section" id="digital">
+      <div class="wrap digital-grid">
+        <div class="digital-copy reveal">
+          <p class="eyebrow">Digital services</p>
+          <h2>Your bank, in your pocket</h2>
+          <p class="section-sub">Technology-driven banking that stays fast, secure and effortless.</p>
+          <ul class="feature-list">
+            <li><span class="feat-ico"><svg class="icon"><use href="#i-bolt"/></svg></span><div><strong>Instant transfers</strong><p>Move money to other banks in a few taps.</p></div></li>
+            <li><span class="feat-ico"><svg class="icon"><use href="#i-shield"/></svg></span><div><strong>Secure access</strong><p>Illustrative multi-layered protection on every session.</p></div></li>
+            <li><span class="feat-ico"><svg class="icon"><use href="#i-bell"/></svg></span><div><strong>Real-time alerts</strong><p>Stay informed of activity the moment it happens.</p></div></li>
+            <li><span class="feat-ico"><svg class="icon"><use href="#i-globe"/></svg></span><div><strong>Global reach</strong><p>Bank across borders from a single app.</p></div></li>
+          </ul>
+          <a class="btn btn-primary" href="login.html">Launch app <svg class="icon"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="digital-media reveal">
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="ps-top"><span class="brand-mark xs"><svg class="icon"><use href="#i-logo"/></svg></span><span>Good morning</span></div>
+              <div class="ps-balance"><small>Available balance</small><strong>$64,280.90</strong><span>Global Account •••• 7730</span></div>
+              <div class="ps-row"><span>Send</span><span>Request</span><span>Cards</span></div>
+              <div class="ps-txn"><span>Incoming transfer</span><b class="pos">+ $12,500.00</b></div>
+              <div class="ps-txn"><span>Card payment</span><b class="neg">− $486.20</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Statistics ===== -->
+    <section class="section alt">
+      <div class="wrap stats-grid">
+        <div class="stat reveal"><strong>40+</strong><span>Currencies</span></div>
+        <div class="stat reveal"><strong>190</strong><span>Countries</span></div>
+        <div class="stat reveal"><strong>24/7</strong><span>Digital access</span></div>
+        <div class="stat reveal"><strong>100%</strong><span>Secure</span></div>
+        
+      </div>
+    </section>
+
+    <!-- ===== News & insights ===== -->
+    <section class="section" id="news">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">News &amp; insights</p>
+          <h2>Ideas worth banking on</h2>
+        </div>
+        <div class="card-grid three">
+          <article class="article-card reveal">
+            <div class="article-img"><img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=800&q=70" alt="Cross-border payments illustration" loading="lazy" decoding="async" /></div>
+            <div class="article-body"><div class="article-meta"><time>02 Dec 2026</time><span class="tag">Markets</span></div>
+              <h3>Understanding cross-border payments</h3><p>A plain-language look at how international transfers move — written for this demo.</p>
+              <a class="link" href="#news">Read More <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+          </article>
+          <article class="article-card reveal">
+            <div class="article-img"><img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=70" alt="Digital savings illustration" loading="lazy" decoding="async" /></div>
+            <div class="article-body"><div class="article-meta"><time>28 Nov 2026</time><span class="tag">Guides</span></div>
+              <h3>Five habits of confident savers</h3><p>Simple, sustainable approaches to saving, presented as sample editorial content.</p>
+              <a class="link" href="#news">Read More <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+          </article>
+          <article class="article-card reveal">
+            <div class="article-img"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=70" alt="Business growth analytics" loading="lazy" decoding="async" /></div>
+            <div class="article-body"><div class="article-meta"><time>21 Nov 2026</time><span class="tag">Business</span></div>
+              <h3>Scaling a business internationally</h3><p>What growing companies consider when banking across markets.</p>
+              <a class="link" href="#news">Read More <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+          </article>
+        </div>
+        <div class="center"><a class="btn btn-secondary" href="#news">View All Articles <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="cta">
+      <div class="wrap cta-inner reveal">
+        <div><h2>Ready to explore the dashboard?</h2>
+          <p>Sign in to see balance cards, transfers and transaction history.</p></div>
+        <div class="cta-actions">
+          <a class="btn btn-on-dark btn-lg" href="login.html">Internet Banking <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-outline-light btn-lg" href="#services">Explore solutions</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer" id="support">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand on-dark" href="index.html" aria-label="DemoBank home">
+          <img src="images.png" alt="Brand Logo" class="main-logo" />
+        </a>
+        <p>Subscribe to our newsletter for the latest updates.</p>
+        <form class="newsletter" onsubmit="return false">
+          <label for="nl" class="sr-only">Email for newsletter</label>
+          <input id="nl" type="email" placeholder="Your email" autocomplete="email" />
+          <button class="btn btn-primary" type="submit" aria-label="Subscribe"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </form>
+        <div class="socials">
+          <a href="#support" aria-label="X"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></a>
+          <a href="#support" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+          <a href="#support" aria-label="Facebook"><svg class="icon" aria-hidden="true"><use href="#i-facebook"/></svg></a>
+          <a href="#support" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4><button class="footer-toggle" type="button" aria-expanded="false">Organisation <svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"/></svg></button></h4>
+        <ul><li><a href="#">About Us</a></li><li><a href="#">Our History</a></li><li><a href="#">Leadership</a></li><li><a href="#">Careers</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4><button class="footer-toggle" type="button" aria-expanded="false">Products &amp; Services <svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"/></svg></button></h4>
+        <ul><li><a href="#">Personal Services</a></li><li><a href="#">Business Services</a></li><li><a href="#">Digital Services</a></li><li><a href="#">Payments</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4><button class="footer-toggle" type="button" aria-expanded="false">Support <svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"/></svg></button></h4>
+        <ul><li><a href="#">Contact Us</a></li><li><a href="#">FAQs</a></li><li><a href="#">Help Centre</a></li><li><a href="#">Find a Location</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4><button class="footer-toggle" type="button" aria-expanded="false">Resources <svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"/></svg></button></h4>
+        <ul><li><a href="#news">News &amp; Insights</a></li><li><a href="#">Downloads</a></li><li><a href="#">Terms &amp; Conditions</a></li><li><a href="#">Privacy Policy</a></li></ul>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p class="muted">© Copyright © 2026 Diamond Trust Bank. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <button class="to-top" id="to-top" aria-label="Back to top"><svg class="icon"><use href="#i-top"/></svg></button>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

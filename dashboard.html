@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="app-body">
+  <svg width="0" height="0" class="svg-sprite" aria-hidden="true" focusable="false"><defs>
+    <symbol id="i-logo" viewBox="0 0 24 24"><path d="M3 20V9l9-6 9 6v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 20v-6h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V6M6 12l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v13M6 12l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 12H3m4-4-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs></svg>
+
+
+  <header class="app-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <img src="images.png" alt="Brand Logo" class="main-logo">
+
+      </a>
+      <div class="app-user">
+        <span id="user-name">Fatema Iqbal</span>
+        <a class="btn btn-secondary" href="login.html" id="logout"><svg class="icon"><use href="#i-logout"/></svg> Log out</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap app-main">
+    <!-- Balance card component -->
+    <section class="balance-card">
+      <div>
+        <p class="balance-label">Available balance · USD</p>
+        <p class="balance-amount" id="balance">$64,280.90</p>
+        <p class="balance-acct">Global Account •••• 7730</p>
+      </div>
+      <div class="balance-actions">
+        <button type="button" class="btn btn-on-dark" data-action="send">Send</button>
+        <button type="button" class="btn btn-outline-light" data-action="request">Request</button>
+      </div>
+    </section>
+
+    <div class="app-grid">
+      <!-- Transfer / request form component -->
+      <section class="panel">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab is-active" data-tab="send" role="tab" aria-selected="true">Send to other bank</button>
+          <button type="button" class="tab" data-tab="request" role="tab" aria-selected="false">Request</button>
+        </div>
+        <form id="transfer-form" class="transfer-form">
+          <label><span>Recipient name</span>
+            <input type="text" name="recipient" placeholder="Jane Doe" required />
+          </label>
+          <div class="row">
+            <label><span>Bank</span><input type="text" name="bank" placeholder="Other Bank Ltd." required /></label>
+            <label><span>Account / IBAN</span><input type="text" name="account" placeholder="•••• 0000" required /></label>
+          </div>
+          <div class="row">
+            <label><span>Amount (USD)</span><input type="number" name="amount" min="1" step="0.01" inputmode="decimal" placeholder="100.00" required /></label>
+            <label><span>Reference</span><input type="text" name="reference" placeholder="Invoice #123" /></label>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="transfer-submit">Review &amp; send</button>
+        </form>
+      </section>
+
+      <!-- Transaction list component -->
+      <section class="panel">
+        <h2 class="panel-title">Recent activity</h2>
+        <ul class="txn-list" id="txn-list">
+          <li class="txn"><span class="txn-ico in"><svg class="icon"><use href="#i-arrow-down"/></svg></span>
+            <div class="txn-body"><strong>Incoming transfer</strong><small>Globex Trading · 02 Dec</small></div>
+            <span class="txn-amt pos">+ $12,500.00</span></li>
+          <li class="txn"><span class="txn-ico out"><svg class="icon"><use href="#i-arrow-up"/></svg></span>
+            <div class="txn-body"><strong>Card payment</strong><small>Skyline Hotels · 29 Nov</small></div>
+            <span class="txn-amt neg">− $486.20</span></li>
+          <li class="txn"><span class="txn-ico in"><svg class="icon"><use href="#i-arrow-down"/></svg></span>
+            <div class="txn-body"><strong>FX conversion</strong><small>EUR → USD · 25 Nov</small></div>
+            <span class="txn-amt pos">+ $3,004.10</span></li>
+          <li class="txn"><span class="txn-ico out"><svg class="icon"><use href="#i-arrow-up"/></svg></span>
+            <div class="txn-body"><strong>Transfer to other bank</strong><small>Meridian Bank · 21 Nov</small></div>
+            <span class="txn-amt neg">− $2,000.00</span></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
